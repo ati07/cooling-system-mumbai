@@ -57,15 +57,13 @@ export const TENANT = {
    * theme: 'dark-blue' with violet/purple overrides.
    * Gives Mumbai a premium, coastal-urban feel distinct from Lucknow and Kanpur.
    */
-  theme: 'dark-orange' as TenantTheme,
-  // theme: 'dark-blue' as TenantTheme,
+  theme: 'light-clean' as TenantTheme,
 
   /**
-   * Custom accent overrides — purple/violet palette for Mumbai's premium positioning.
-   * Overrides the dark-blue theme's default blue/cyan.
+   * Brand accent colors — deep violet palette tuned for light & dark contrast.
    */
-  primaryColor: '#7C3AED',
-  secondaryColor: '#A78BFA',
+  primaryColor: '#6D28D9',
+  secondaryColor: '#7C3AED',
 
   logoUrl: '',
   faviconUrl: '',

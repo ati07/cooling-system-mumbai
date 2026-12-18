@@ -9,6 +9,7 @@ import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import { eq, inArray } from 'drizzle-orm';
 import * as schema from './schema';
+import { buildInitialDataset } from './seed-data';
 import type {
   PlatformDataset,
   CompanyRecord,
@@ -54,7 +55,7 @@ function arr<T>(v: T[] | null | undefined): T[] {
 }
 
 export function getNeonDb() {
-  const url = process.env.DATABASE_URL;
+  const url = process.env.DATABASE_URL?.trim();
   if (!url) throw new Error('DATABASE_URL is not configured');
   return drizzle(neon(url), { schema });
 }
@@ -63,7 +64,7 @@ export function isNeonConfigured(): boolean {
   return Boolean(process.env.DATABASE_URL?.trim());
 }
 
-// ── Module-level cache (invalidated on every mutateStore) ─────────────────────
+// ── Module-level cache & in-memory fallback store ─────────────────────────────
 
 interface StoreCache {
   data: PlatformDataset;
@@ -71,11 +72,53 @@ interface StoreCache {
 }
 declare global {
   var _climaStoreCache: StoreCache | undefined;
+  var _climaMockStore: PlatformDataset | undefined;
+  var _climaMockWarned: boolean | undefined;
 }
 const CACHE_TTL = 30_000;
 
 function invalidateCache() {
   globalThis._climaStoreCache = undefined;
+}
+
+function dedupeById<T extends { id: string }>(items: T[]): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const item of items) {
+    if (!seen.has(item.id)) {
+      seen.add(item.id);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+function getMockStore(): PlatformDataset {
+  if (!globalThis._climaMockWarned) {
+    globalThis._climaMockWarned = true;
+    console.warn('[AI Studio] DATABASE_URL not configured — using in-memory seeded store');
+  }
+  if (!globalThis._climaMockStore) {
+    const raw = buildInitialDataset();
+    globalThis._climaMockStore = {
+      ...raw,
+      companies: dedupeById(raw.companies),
+      acTypes: dedupeById(raw.acTypes),
+      services: dedupeById(raw.services),
+      brands: dedupeById(raw.brands),
+      locations: dedupeById(raw.locations),
+      localities: dedupeById(raw.localities),
+      pages: dedupeById(raw.pages),
+      seoKeywords: dedupeById(raw.seoKeywords),
+      redirects: dedupeById(raw.redirects),
+      faqs: dedupeById(raw.faqs),
+      testimonials: dedupeById(raw.testimonials),
+      blogPosts: dedupeById(raw.blogPosts),
+      notificationTemplates: dedupeById(raw.notificationTemplates),
+      reportSchedules: dedupeById(raw.reportSchedules),
+    };
+  }
+  return globalThis._climaMockStore;
 }
 
 // ── DB → PlatformDataset loader ──────────────────────────────────────────────
@@ -517,22 +560,39 @@ async function loadFromDb(): Promise<PlatformDataset> {
 // ── Public API ────────────────────────────────────────────────────────────────
 
 export async function readStore(): Promise<PlatformDataset> {
+  if (!isNeonConfigured()) {
+    return getMockStore();
+  }
   const cached = globalThis._climaStoreCache;
   if (cached && Date.now() - cached.ts < CACHE_TTL) return cached.data;
-  const data = await loadFromDb();
-  globalThis._climaStoreCache = { data, ts: Date.now() };
-  return data;
+  try {
+    const data = await loadFromDb();
+    globalThis._climaStoreCache = { data, ts: Date.now() };
+    return data;
+  } catch (err) {
+    console.warn('[AI Studio] Database read failed — falling back to in-memory seeded store:', err);
+    return getMockStore();
+  }
 }
 
 export async function mutateStore<T>(
   mutator: (data: PlatformDataset) => T | Promise<T>
 ): Promise<T> {
+  if (!isNeonConfigured()) {
+    const store = getMockStore();
+    return mutator(store);
+  }
   const before = await readStore();
   // Deep clone so we can diff afterwards
   const after: PlatformDataset = JSON.parse(JSON.stringify(before));
   const result = await mutator(after);
-  await persistMutations(before, after);
-  invalidateCache();
+  try {
+    await persistMutations(before, after);
+    invalidateCache();
+  } catch (err) {
+    console.warn('[AI Studio] Database write failed — persisting to in-memory store:', err);
+    globalThis._climaMockStore = after;
+  }
   return result;
 }
 

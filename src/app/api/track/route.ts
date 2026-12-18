@@ -97,8 +97,8 @@ export async function POST(req: NextRequest) {
 
         const visitorId = (item.visitorId || 'anon-' + crypto.randomUUID().slice(0, 8)).slice(0, 64);
         const sessionToken = (item.sessionId || 'sess-' + crypto.randomUUID().slice(0, 8)).slice(0, 64);
-        const city = (item.city || company.city || 'Lucknow').slice(0, 80);
-        const state = (item.state || company.state || 'Uttar Pradesh').slice(0, 80);
+        const city = (item.city || company.city || 'Mumbai').slice(0, 80);
+        const state = (item.state || company.state || 'Maharashtra').slice(0, 80);
         const country = (item.country || company.country || 'India').slice(0, 80);
         const lat = typeof item.latitude === 'number' ? item.latitude : company.latitude;
         const lng = typeof item.longitude === 'number' ? item.longitude : company.longitude;
