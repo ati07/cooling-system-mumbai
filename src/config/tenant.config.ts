@@ -1,5 +1,5 @@
 /**
- * TENANT CONFIG — MetroChill HVAC Services · Mumbai deployment
+ * TENANT CONFIG — Ziaircooling · Mumbai deployment
  *
  * To launch a new city:
  *   1. Edit every field below.
@@ -18,19 +18,19 @@ export const TENANT = {
   // ── Identity ──────────────────────────────────────────────────────────────
   /** Stable UUID for this deployment's company in the DB. Never change after first seed. */
   companyId: '22222222-2222-4222-8222-222222222202',
-  companyName: 'MetroChill HVAC Services',
-  slug: 'metrochill',
-  tagline: 'Rapid Urban AC Solutions for Mumbai & Surrounding Areas',
+  companyName: 'Ziaircooling',
+  slug: 'ziaircooling',
+  tagline: 'Trusted AC Repair, Installation & Service in Mumbai',
   description:
-    'MetroChill HVAC Services specializes in coastal corrosion protection, high-rise split AC installation, inverter compressor repairs, and annual maintenance contracts across Mumbai, Thane, and Navi Mumbai.',
+    'Ziaircooling specializes in coastal corrosion protection, high-rise split AC installation, inverter compressor repairs, and annual maintenance contracts across Mumbai, Thane, and Navi Mumbai.',
 
   // ── Contact ───────────────────────────────────────────────────────────────
   primaryPhone: '+91-22-48903120',
   secondaryPhone: '+91-9820483120',
   whatsappNumber: '919820483120',
   whatsappDefaultMessage:
-    'Hello MetroChill HVAC Services, please help me schedule an AC technician visit.',
-  email: 'support@metrochillhvac.in',
+    'Hello Ziaircooling, please help me schedule an AC technician visit.',
+  email: 'info@ziaircooling.in',
 
   // ── Location ──────────────────────────────────────────────────────────────
   address: 'Unit 208, Sterling Corporate Park, Andheri East',
@@ -49,8 +49,8 @@ export const TENANT = {
   registrationNumber: 'MH-HVAC-2020-9012',
 
   // ── Domain & SEO ──────────────────────────────────────────────────────────
-  domains: ['metrochillhvac.in', 'www.metrochillhvac.in', 'localhost'],
-  siteUrl: 'https://metrochillhvac.in',
+  domains: ['ziaircooling.in', 'www.ziaircooling.in', 'localhost'],
+  siteUrl: 'https://ziaircooling.in',
 
   // ── Branding ──────────────────────────────────────────────────────────────
   /**
@@ -100,14 +100,14 @@ export const TENANT = {
       "High-capacity VRF maintenance, AHU balancing, and AMC plans for Mumbai's commercial towers, hospitals, and hospitality venues.",
     howItWorksStep1Desc:
       'Select your Mumbai locality — Andheri, Thane, or Borivali — choose your AC type and a preferred 2-hour slot via web, phone, or WhatsApp.',
-    serviceAreasH2: 'Service Locations Across Mumbai & Surrounding Areas',
+    serviceAreasH2: 'AC Repair & Service Across Mumbai Localities',
     aboutH1: "Mumbai's Multi-Brand AC Experts — Coastal, High-Rise & Commercial HVAC",
     servicesPageH1: 'AC Repair & Installation Services in Mumbai',
     servicesPageSubtext:
       "Coastal-climate diagnostics, high-rise installation, and VRF maintenance — every workflow calibrated for Mumbai's humidity and salt-air conditions.",
-    serviceAreasPageH1: 'AC Service Areas Across Mumbai & Thane',
+    serviceAreasPageH1: 'AC Service in Your Mumbai Locality',
     serviceAreasPageSubtext:
-      'Select your locality for dedicated repair centers, brand specialists, and same-day dispatch coverage across Greater Mumbai.',
+      'Select your area for dedicated technician coverage — Andheri, Bandra, Powai, Borivali, Thane, Navi Mumbai, and 4 more Mumbai localities.',
     blogPageH1: 'Mumbai AC Maintenance & HVAC Technical Guides',
     blogPageSubtext:
       'Factual guides on coastal corrosion prevention, monsoon AC care, inverter PCB repair, and high-rise installation standards.',

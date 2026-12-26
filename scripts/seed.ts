@@ -1,5 +1,5 @@
 /**
- * Seed script — pushes CoolCraft Air Systems data into Neon PostgreSQL.
+ * Seed script — pushes Ziaircooling data into Neon PostgreSQL.
  * Run after `npm run db:push` (schema migration).
  *
  * Usage:  npm run db:seed
@@ -39,7 +39,7 @@ if (!DB_URL) {
   process.exit(1);
 }
 
-const COOLCRAFT_ID = TENANT.companyId;
+const TENANT_ID = TENANT.companyId;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function chunk<T>(arr: T[], size: number): T[][] {
@@ -71,8 +71,8 @@ const db = drizzle(http, { schema });
 async function main() {
   const data = buildInitialDataset();
 
-  const company = data.companies.find((c) => c.id === COOLCRAFT_ID);
-  if (!company) throw new Error(`Tenant company (${COOLCRAFT_ID}) not found in seed data`);
+  const company = data.companies.find((c) => c.id === TENANT_ID);
+  if (!company) throw new Error(`Tenant company (${TENANT_ID}) not found in seed data`);
 
   const maskedUrl = DB_URL!.replace(/:[^:@]+@/, ':***@');
   console.log(`\n🌱  Seeding ${company.name} — ${company.city}`);
@@ -141,7 +141,7 @@ async function main() {
 
   // 4 ── AC types ──────────────────────────────────────────────────────────────
   console.log('4. AC types');
-  const acTypes = data.acTypes.filter((t) => t.companyId === COOLCRAFT_ID);
+  const acTypes = data.acTypes.filter((t) => t.companyId === TENANT_ID);
   await batchInsert('ac_types', acTypes, async (batch) => {
     await db
       .insert(schema.acTypes)
@@ -161,7 +161,7 @@ async function main() {
 
   // 5 ── Services ──────────────────────────────────────────────────────────────
   console.log('5. Services');
-  const services = data.services.filter((s) => s.companyId === COOLCRAFT_ID);
+  const services = data.services.filter((s) => s.companyId === TENANT_ID);
   await batchInsert('services', services, async (batch) => {
     await db
       .insert(schema.services)
@@ -188,7 +188,7 @@ async function main() {
 
   // 6 ── AC brands ─────────────────────────────────────────────────────────────
   console.log('6. AC brands');
-  const brands = data.brands.filter((b) => b.companyId === COOLCRAFT_ID);
+  const brands = data.brands.filter((b) => b.companyId === TENANT_ID);
   await batchInsert('ac_brands', brands, async (batch) => {
     await db
       .insert(schema.acBrands)
@@ -211,7 +211,7 @@ async function main() {
 
   // 7 ── Locations ─────────────────────────────────────────────────────────────
   console.log('7. Locations');
-  const locations = data.locations.filter((l) => l.companyId === COOLCRAFT_ID);
+  const locations = data.locations.filter((l) => l.companyId === TENANT_ID);
   await batchInsert('locations', locations, async (batch) => {
     await db
       .insert(schema.locations)
@@ -239,7 +239,7 @@ async function main() {
 
   // 8 ── Localities ────────────────────────────────────────────────────────────
   console.log('8. Localities');
-  const localities = data.localities.filter((a) => a.companyId === COOLCRAFT_ID);
+  const localities = data.localities.filter((a) => a.companyId === TENANT_ID);
   await batchInsert('localities', localities, async (batch) => {
     await db
       .insert(schema.localities)
@@ -260,7 +260,7 @@ async function main() {
 
   // 9 ── Pages ─────────────────────────────────────────────────────────────────
   console.log('9. SEO pages');
-  const pages = data.pages.filter((p) => p.companyId === COOLCRAFT_ID);
+  const pages = data.pages.filter((p) => p.companyId === TENANT_ID);
   await batchInsert('pages', pages, async (batch) => {
     await db
       .insert(schema.pages)
@@ -315,7 +315,7 @@ async function main() {
 
   // 11 ── SEO keywords ─────────────────────────────────────────────────────────
   console.log('11. SEO keywords');
-  const seoKeywords = data.seoKeywords.filter((k) => k.companyId === COOLCRAFT_ID);
+  const seoKeywords = data.seoKeywords.filter((k) => k.companyId === TENANT_ID);
   await batchInsert('seo_keywords', seoKeywords, async (batch) => {
     await db
       .insert(schema.seoKeywords)
@@ -340,7 +340,7 @@ async function main() {
 
   // 12 ── Redirects ────────────────────────────────────────────────────────────
   console.log('12. Redirects');
-  const redirects = data.redirects.filter((r) => r.companyId === COOLCRAFT_ID);
+  const redirects = data.redirects.filter((r) => r.companyId === TENANT_ID);
   await batchInsert('redirects', redirects, async (batch) => {
     await db
       .insert(schema.redirects)
@@ -358,7 +358,7 @@ async function main() {
 
   // 13 ── FAQs ─────────────────────────────────────────────────────────────────
   console.log('13. FAQs');
-  const faqs = data.faqs.filter((f) => f.companyId === COOLCRAFT_ID);
+  const faqs = data.faqs.filter((f) => f.companyId === TENANT_ID);
   await batchInsert('faqs', faqs, async (batch) => {
     await db
       .insert(schema.faqs)
@@ -380,7 +380,7 @@ async function main() {
 
   // 14 ── Testimonials ─────────────────────────────────────────────────────────
   console.log('14. Testimonials');
-  const testimonials = data.testimonials.filter((t) => t.companyId === COOLCRAFT_ID);
+  const testimonials = data.testimonials.filter((t) => t.companyId === TENANT_ID);
   await batchInsert('testimonials', testimonials, async (batch) => {
     await db
       .insert(schema.testimonials)
@@ -403,7 +403,7 @@ async function main() {
 
   // 15 ── Blog posts ───────────────────────────────────────────────────────────
   console.log('15. Blog posts');
-  const blogPosts = data.blogPosts.filter((b) => b.companyId === COOLCRAFT_ID);
+  const blogPosts = data.blogPosts.filter((b) => b.companyId === TENANT_ID);
   await batchInsert('blog_posts', blogPosts, async (batch) => {
     await db
       .insert(schema.blogPosts)
@@ -433,7 +433,7 @@ async function main() {
 
   // 16 ── Notification templates ───────────────────────────────────────────────
   console.log('16. Notification templates');
-  const notifTemplates = data.notificationTemplates.filter((t) => t.companyId === COOLCRAFT_ID);
+  const notifTemplates = data.notificationTemplates.filter((t) => t.companyId === TENANT_ID);
   await batchInsert('notification_templates', notifTemplates, async (batch) => {
     await db
       .insert(schema.notificationTemplates)
@@ -452,7 +452,7 @@ async function main() {
 
   // 17 ── Report schedules ─────────────────────────────────────────────────────
   console.log('17. Report schedules');
-  const reportSchedules = data.reportSchedules.filter((r) => r.companyId === COOLCRAFT_ID);
+  const reportSchedules = data.reportSchedules.filter((r) => r.companyId === TENANT_ID);
   await batchInsert('report_schedules', reportSchedules, async (batch) => {
     await db
       .insert(schema.reportSchedules)
@@ -470,7 +470,7 @@ async function main() {
       .onConflictDoNothing();
   });
 
-  console.log('\n✅  Seed complete! CoolCraft Air Systems is ready in Neon.\n');
+  console.log(`\n✅  Seed complete! ${TENANT.companyName} is ready in Neon.\n`);
 }
 
 main().catch((err) => {

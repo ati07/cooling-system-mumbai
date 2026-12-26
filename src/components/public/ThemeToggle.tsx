@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
-const STORAGE_KEY = 'metrochill-theme';
+const STORAGE_KEY = 'ziaircooling-theme';
 const LIGHT_THEME = 'light-clean';
 const DARK_THEME = 'dark-blue';
 

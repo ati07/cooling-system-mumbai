@@ -219,7 +219,7 @@ export function SearchConsoleSection({
 
         <Textarea
           rows={4}
-          placeholder={`Top queries,Top pages,Clicks,Impressions,CTR,Position\n"AC repair in Lucknow",/ac-repair-service-center-lucknow/,0,0,0%,0`}
+          placeholder={`Top queries,Top pages,Clicks,Impressions,CTR,Position\n"AC repair in Mumbai",/ac-repair-service-center-mumbai/,0,0,0%,0`}
           value={csvText}
           onChange={(e) => setCsvText(e.target.value)}
           className="font-mono text-xs"

@@ -250,7 +250,7 @@ export function SeoKeywordManager({
           <div>
             <label className="block text-xs text-[#A1AAB8] mb-1">Keyword *</label>
             <Input
-              placeholder="e.g. AC repair in Lucknow"
+              placeholder="e.g. AC repair in Mumbai"
               value={kwText}
               onChange={(e) => setKwText(e.target.value)}
               required

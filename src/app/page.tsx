@@ -31,6 +31,10 @@ export default async function HomePage() {
   const brands = store.brands.filter((b) => b.companyId === company.id && b.isPublished);
   const acTypes = store.acTypes.filter((t) => t.companyId === company.id && t.isActive);
   const locations = store.locations.filter((l) => l.companyId === company.id && l.isPublished);
+  const cityLocation = locations.find((l) => l.city === TENANT.city);
+  const localities = store.localities.filter(
+    (a) => a.companyId === company.id && a.isPublished && a.locationId === cityLocation?.id
+  );
   const faqs = store.faqs.filter((f) => f.companyId === company.id && f.isPublished);
   const reviews = store.testimonials.filter((r) => r.companyId === company.id && r.isPublished);
   const seoPages = store.pages.filter((p) => p.companyId === company.id && p.status === 'published');
@@ -77,8 +81,8 @@ export default async function HomePage() {
                     <p className="text-xs text-[var(--text-secondary)] mt-0.5">AC Brands Supported</p>
                   </div>
                   <div>
-                    <p className="font-mono text-lg font-semibold text-[var(--text-primary)] tabular-nums">{locations.length}</p>
-                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">Service {locations.length === 1 ? 'City' : 'Cities'}</p>
+                    <p className="font-mono text-lg font-semibold text-[var(--text-primary)] tabular-nums">10+</p>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">Mumbai Localities</p>
                   </div>
                   <div>
                     <p className="font-mono text-lg font-semibold text-[var(--text-primary)] tabular-nums">30–90 Days</p>
@@ -358,7 +362,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 13. Service Locations */}
+      {/* 13. Service Locations — Mumbai Localities */}
       <section className="py-16 bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -367,39 +371,35 @@ export default async function HomePage() {
                 {TENANT.pageContent.serviceAreasH2}
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Local technician coverage with dedicated city and locality landing pages.
+                Same-day technician dispatch to your locality — click your area to see dedicated repair and service options.
               </p>
             </div>
             <Link href="/service-areas/" className="text-sm font-medium text-[var(--accent-secondary)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
-              View All Localities
+              View All Areas
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {locations.map((loc) => {
-              const cityPage =
-                seoPages.find(
-                  (p) =>
-                    p.locationId === loc.id &&
-                    p.pageType === 'city_service' &&
-                    p.slug.startsWith('air-condition-service-center-')
-                ) || seoPages.find((p) => p.locationId === loc.id);
-              const href = cityPage ? `/${cityPage.slug}/` : `/service-areas/#${loc.slug}`;
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            {localities.slice(0, 20).map((locality) => {
+              const localityPage = seoPages.find(
+                (p) => p.localityId === locality.id && p.slug.startsWith('ac-repair')
+              );
+              const href = localityPage ? `/${localityPage.slug}/` : `/service-areas/#${locality.slug}`;
               return (
                 <TrackedLink
-                  key={loc.id}
+                  key={locality.id}
                   href={href}
                   companyId={company.id}
                   eventName="location_click"
-                  elementName={loc.city}
+                  elementName={locality.name}
                   className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card hover:border-[var(--accent-primary)]/60 p-5 space-y-2 transition-colors"
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="text-base font-semibold text-[var(--text-primary)]">{loc.city}</h3>
+                    <h3 className="text-base font-semibold text-[var(--text-primary)]">{locality.name}</h3>
                     <MapPin className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
                   </div>
-                  <p className="text-xs text-[var(--text-muted)]">{loc.state} · PIN {loc.pinCode}</p>
-                  <p className="text-xs text-[var(--text-secondary)] line-clamp-2">{loc.serviceCoverage}</p>
+                  <p className="text-xs text-[var(--text-muted)]">{TENANT.city} · PIN {locality.pinCode}</p>
+                  <p className="text-xs text-[var(--text-secondary)]">AC Repair · Service · Installation</p>
                 </TrackedLink>
               );
             })}
