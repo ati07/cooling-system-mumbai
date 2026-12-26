@@ -43,18 +43,34 @@ export default async function HomePage() {
   const commercialTypes = acTypes.filter((t) => t.category === 'commercial');
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
+  const ratingValues = reviews.map((r) => r.rating).filter((r) => r != null);
+  const avgRating = ratingValues.length > 0
+    ? (ratingValues.reduce((a, b) => a + b, 0) / ratingValues.length).toFixed(1)
+    : null;
   const schemas = buildPageJsonLd({
     siteUrl,
     company,
     breadcrumbs: [{ name: 'Home', path: '/' }],
     faqs: faqs.map((f) => ({ question: f.question, answer: f.answer })),
+    aggregateRating: avgRating ? { ratingValue: avgRating, reviewCount: String(ratingValues.length) } : null,
   });
+
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl.replace(/\/+$/, '')}/#website`,
+    name: company.name,
+    url: siteUrl.replace(/\/+$/, ''),
+    description: company.tagline,
+    inLanguage: 'en-IN',
+    publisher: { '@id': `${siteUrl.replace(/\/+$/, '')}/#organization` },
+  };
 
   const WHY_US_ICONS = [ShieldCheck, Wrench, Clock, CheckCircle2];
 
   return (
     <PublicShell company={company}>
-      <JsonLdScript schemas={schemas} />
+      <JsonLdScript schemas={[...schemas, websiteSchema]} />
 
       {/* 1–6. Hero Section */}
       <section className="border-b border-[var(--border-subtle)] bg-gradient-to-b from-[var(--bg-secondary)] to-[var(--bg-primary)]">

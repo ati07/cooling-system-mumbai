@@ -310,8 +310,9 @@ export function buildPageJsonLd(params: {
   locality?: LocalityRecord | null;
   breadcrumbs: Array<{ name: string; path: string }>;
   faqs?: Array<{ question: string; answer: string }>;
+  aggregateRating?: { ratingValue: string; reviewCount: string } | null;
 }): Record<string, unknown>[] {
-  const { siteUrl, company, page, service, brand, location, locality, breadcrumbs, faqs } = params;
+  const { siteUrl, company, page, service, brand, location, locality, breadcrumbs, faqs, aggregateRating } = params;
   const base = siteUrl.replace(/\/+$/, '');
   const schemas: Record<string, unknown>[] = [];
 
@@ -340,7 +341,7 @@ export function buildPageJsonLd(params: {
 
   const hvacBusiness: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'HVACBusiness',
+    '@type': ['HVACBusiness', 'LocalBusiness'],
     '@id': `${base}/#business`,
     name: company.name,
     url: page ? resolveCanonicalUrl(base, page.canonicalUrl, page.slug) : base,
@@ -356,6 +357,24 @@ export function buildPageJsonLd(params: {
       addressCountry: company.country,
     },
     openingHours: company.operatingHours,
+    priceRange: '₹₹',
+    currenciesAccepted: 'INR',
+    paymentAccepted: 'Cash, UPI, Credit Card, Debit Card, Net Banking',
+    availableLanguage: [
+      { '@type': 'Language', name: 'English' },
+      { '@type': 'Language', name: 'Hindi' },
+      { '@type': 'Language', name: 'Marathi' },
+    ],
+    ...(company.latitude && company.longitude
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: company.latitude,
+            longitude: company.longitude,
+          },
+        }
+      : {}),
+    ...(company.googleMapsUrl ? { hasMap: company.googleMapsUrl } : {}),
     areaServed: locality
       ? {
           '@type': 'Place',
@@ -367,10 +386,19 @@ export function buildPageJsonLd(params: {
           name: location.city,
         }
       : {
-          '@type': 'Country',
-          name: company.country,
+          '@type': 'City',
+          name: company.city,
         },
   };
+  if (aggregateRating) {
+    hvacBusiness.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: aggregateRating.ratingValue,
+      reviewCount: aggregateRating.reviewCount,
+      bestRating: '5',
+      worstRating: '1',
+    };
+  }
   schemas.push(hvacBusiness);
 
   if (service || page) {
