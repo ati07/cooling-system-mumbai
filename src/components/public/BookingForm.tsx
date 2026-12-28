@@ -164,7 +164,7 @@ export function BookingForm({
           <label htmlFor="bf-phone" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Mobile Number *
           </label>
-          <Input id="bf-phone" type="tel" placeholder="+91 98204 83120" {...register('phone')} />
+          <Input id="bf-phone" type="tel" placeholder="+91 83694 65357" {...register('phone')} />
           {errors.phone && (
             <p className="text-xs text-[var(--status-danger)] mt-1">{errors.phone.message}</p>
           )}

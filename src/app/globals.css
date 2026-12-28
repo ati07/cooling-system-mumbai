@@ -11,18 +11,18 @@
     --bg-primary:        #F8FAFC;
     --bg-secondary:      #FFFFFF;
     --bg-card:           #FFFFFF;
-    --bg-card-hover:     #F1F5F9;
+    --bg-card-hover:     #EFF7FC;
     --bg-input:          #FFFFFF;
-    --accent-primary:    #6D28D9;
-    --accent-primary-dk: #5B21B6;
-    --accent-secondary:  #7C3AED;
-    --text-primary:      #0F172A;
-    --text-secondary:    #475569;
+    --accent-primary:    #29ABE2;
+    --accent-primary-dk: #1A95CC;
+    --accent-secondary:  #0D1859;
+    --text-primary:      #0D1859;
+    --text-secondary:    #3A5068;
     --text-muted:        #64748B;
-    --border-subtle:     rgba(15, 23, 42, 0.09);
-    --border-strong:     rgba(15, 23, 42, 0.16);
-    --surface-hover:     rgba(15, 23, 42, 0.045);
-    --card-shadow:       0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+    --border-subtle:     rgba(13, 24, 89, 0.09);
+    --border-strong:     rgba(13, 24, 89, 0.16);
+    --surface-hover:     rgba(41, 171, 226, 0.06);
+    --card-shadow:       0 1px 2px rgba(13, 24, 89, 0.04), 0 8px 24px -12px rgba(41, 171, 226, 0.10);
     --status-emerald:    #047857;
     --status-emerald-hv: #065F46;
     --status-danger:     #DC2626;
@@ -32,20 +32,20 @@
   /* ── dark-blue theme (dark mode toggle target & admin console) ──────────── */
   [data-theme="dark-blue"],
   [data-theme="dark"] {
-    --bg-primary:        #090B10;
-    --bg-secondary:      #121722;
-    --bg-card:           #171D29;
-    --bg-card-hover:     #1E2636;
-    --bg-input:          #121722;
-    --accent-primary:    #7C3AED;
-    --accent-primary-dk: #6D28D9;
-    --accent-secondary:  #A78BFA;
+    --bg-primary:        #070C14;
+    --bg-secondary:      #0D1520;
+    --bg-card:           #111D2E;
+    --bg-card-hover:     #172536;
+    --bg-input:          #0D1520;
+    --accent-primary:    #29ABE2;
+    --accent-primary-dk: #1A95CC;
+    --accent-secondary:  #7DD8F5;
     --text-primary:      #FFFFFF;
-    --text-secondary:    #A1AAB8;
-    --text-muted:        #7D8796;
+    --text-secondary:    #A1B4C8;
+    --text-muted:        #6B82A0;
     --border-subtle:     rgba(255, 255, 255, 0.09);
     --border-strong:     rgba(255, 255, 255, 0.16);
-    --surface-hover:     rgba(255, 255, 255, 0.06);
+    --surface-hover:     rgba(41, 171, 226, 0.08);
     --card-shadow:       none;
     --status-emerald:    #34D399;
     --status-emerald-hv: #6EE7B7;
@@ -113,6 +113,12 @@
 .theme-card {
   box-shadow: var(--card-shadow);
 }
+
+/* Logo theme switching */
+.logo-on-light { display: block; }
+.logo-on-dark  { display: none; }
+[data-theme="dark-blue"] .logo-on-light { display: none; }
+[data-theme="dark-blue"] .logo-on-dark  { display: block; }
 
 .prose-theme {
   color: var(--text-secondary);

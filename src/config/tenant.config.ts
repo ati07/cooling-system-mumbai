@@ -25,9 +25,9 @@ export const TENANT = {
     'Ziaircooling specializes in coastal corrosion protection, high-rise split AC installation, inverter compressor repairs, and annual maintenance contracts across Mumbai, Thane, and Navi Mumbai.',
 
   // ── Contact ───────────────────────────────────────────────────────────────
-  primaryPhone: '+91-22-48903120',
-  secondaryPhone: '+91-9820483120',
-  whatsappNumber: '919820483120',
+  primaryPhone: '+91-8369465357',
+  secondaryPhone: '+91-8369465357',
+  whatsappNumber: '918369465357',
   whatsappDefaultMessage:
     'Hello Ziaircooling, please help me schedule an AC technician visit.',
   email: 'info@ziaircooling.in',
@@ -62,11 +62,11 @@ export const TENANT = {
   /**
    * Brand accent colors — deep violet palette tuned for light & dark contrast.
    */
-  primaryColor: '#6D28D9',
-  secondaryColor: '#7C3AED',
+  primaryColor: '#29ABE2',
+  secondaryColor: '#0D1859',
 
-  logoUrl: '',
-  faviconUrl: '',
+  logoUrl: '/ziaircooling-blue.png',
+  faviconUrl: '/ziaircooling-icon.png',
 
   // ── City-specific page copy (keeps duplicate content off identical templates) ──
   pageContent: {

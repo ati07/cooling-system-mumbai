@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Phone, MessageCircle, Mail, MapPin, Clock } from 'lucide-react';
 import type { CompanyRecord } from '@/lib/types';
 import { trackClientEvent } from './AnalyticsTracker';
@@ -16,7 +17,22 @@ export function SiteFooter({ company }: { company: CompanyRecord }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[var(--border-subtle)]">
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-[var(--text-primary)]">{company.name}</h3>
+            <Link href="/" aria-label={`${company.name} home`}>
+              <Image
+                src="/ziaircooling-blue.png"
+                alt={company.name}
+                width={224}
+                height={67}
+                className="logo-on-light h-16 w-auto"
+              />
+              <Image
+                src="/ziaircooling-white.png"
+                alt={company.name}
+                width={224}
+                height={67}
+                className="logo-on-dark h-16 w-auto"
+              />
+            </Link>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{company.description}</p>
             <div className="space-y-2 text-xs text-[var(--text-secondary)]">
               <p className="flex items-start gap-2">

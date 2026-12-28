@@ -41,6 +41,10 @@ export const metadata: Metadata = {
     title: `${TENANT.companyName} — AC Repair & Service in ${TENANT.city}`,
     description: TENANT.tagline,
   },
+  icons: {
+    icon: '/ziaircooling-icon.png',
+    apple: '/ziaircooling-icon.png',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

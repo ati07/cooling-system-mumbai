@@ -112,8 +112,39 @@ async function main() {
       isActive: company.isActive,
       isDefault: company.isDefault,
     })
-    .onConflictDoNothing();
-  console.log('  → companies: 1 row');
+    .onConflictDoUpdate({
+      target: schema.companies.id,
+      set: {
+        name: company.name,
+        slug: company.slug,
+        tagline: company.tagline,
+        logoUrl: company.logoUrl,
+        faviconUrl: company.faviconUrl,
+        description: company.description,
+        primaryPhone: company.primaryPhone,
+        secondaryPhone: company.secondaryPhone,
+        whatsappNumber: company.whatsappNumber,
+        whatsappDefaultMessage: company.whatsappDefaultMessage,
+        email: company.email,
+        address: company.address,
+        city: company.city,
+        state: company.state,
+        pinCode: company.pinCode,
+        country: company.country,
+        googleMapsUrl: company.googleMapsUrl,
+        latitude: company.latitude,
+        longitude: company.longitude,
+        operatingHours: company.operatingHours,
+        emergencyAvailable: company.emergencyAvailable,
+        gstNumber: company.gstNumber,
+        registrationNumber: company.registrationNumber,
+        primaryColor: company.primaryColor,
+        secondaryColor: company.secondaryColor,
+        isActive: company.isActive,
+        isDefault: company.isDefault,
+      },
+    });
+  console.log('  → companies: 1 row (upserted)');
 
   // 2 ── Company domains ───────────────────────────────────────────────────────
   console.log('2. Company domains');

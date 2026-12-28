@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, Phone, MessageCircle, X } from 'lucide-react';
 import type { CompanyRecord } from '@/lib/types';
 import { trackClientEvent } from './AnalyticsTracker';
@@ -16,13 +17,25 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
 
   return (
     <header className="sticky top-0 z-40 bg-[var(--bg-primary)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Wordmark */}
-        <Link
-          href="/"
-          className="text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
-        >
-          {company.name}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-8">
+        {/* Zone 1: Logo */}
+        <Link href="/" className="shrink-0" aria-label={`${company.name} home`}>
+          <Image
+            src="/ziaircooling-blue.png"
+            alt={company.name}
+            width={220}
+            height={66}
+            className="logo-on-light h-16 w-auto"
+            priority
+          />
+          <Image
+            src="/ziaircooling-white.png"
+            alt={company.name}
+            width={220}
+            height={66}
+            className="logo-on-dark h-16 w-auto"
+            priority
+          />
         </Link>
 
         {/* Zone 2: Nav links */}
