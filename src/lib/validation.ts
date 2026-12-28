@@ -3,18 +3,12 @@ import { z } from 'zod';
 export const bookingFormSchema = z.object({
   companyId: z.string().min(1, 'Company selection is required'),
   customerName: z.string().trim().min(2, 'Please enter your full name').max(100),
-  phone: z
+  phone: z.string().trim().optional().default(''),
+  whatsapp: z
     .string()
     .trim()
-    .regex(/^[+\d][\d\s-]{8,16}$/, 'Enter a valid 10–15 digit phone number'),
-  whatsapp: z.string().trim().max(20).optional().default(''),
-  email: z
-    .string()
-    .trim()
-    .email('Enter a valid email address')
-    .or(z.literal(''))
-    .optional()
-    .default(''),
+    .regex(/^[+\d][\d\s-]{8,16}$/, 'Enter a valid WhatsApp number'),
+  email: z.string().trim().optional().default(''),
   city: z.string().trim().min(2, 'Please select or enter your city'),
   locality: z.string().trim().max(100).optional().default(''),
   pinCode: z
@@ -33,8 +27,8 @@ export const bookingFormSchema = z.object({
     .enum(['contact_form', 'booking_form', 'phone_cta', 'whatsapp_cta', 'email_inquiry'])
     .default('booking_form'),
   landingPage: z.string().trim().default('/'),
-  captchaChallengeAnswer: z.string().trim().min(1, 'Complete verification check'),
-  captchaExpected: z.string().trim().min(1),
+  captchaChallengeAnswer: z.string().trim().optional().default(''),
+  captchaExpected: z.string().trim().optional().default(''),
   honeypot: z.string().max(0, 'Bot detection triggered').optional().default(''),
 });
 

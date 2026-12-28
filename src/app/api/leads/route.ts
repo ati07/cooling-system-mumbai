@@ -85,7 +85,11 @@ export async function POST(req: NextRequest) {
     }
 
     const input = parsed.data;
-    if (input.captchaChallengeAnswer.trim() !== input.captchaExpected.trim()) {
+    if (
+      input.captchaExpected &&
+      input.captchaChallengeAnswer &&
+      input.captchaChallengeAnswer.trim() !== input.captchaExpected.trim()
+    ) {
       return NextResponse.json(
         { error: 'Verification answer is incorrect. Please solve the check.' },
         { status: 400 }
@@ -108,7 +112,7 @@ export async function POST(req: NextRequest) {
     const emailResult = await sendResendEmail({
       to: company.email,
       subject: `[${company.name}] New ${input.requestedService} Request (${leadCode})`,
-      text: `Customer: ${input.customerName}\nPhone: ${input.phone}\nCity: ${input.city} (${input.pinCode})\nBrand: ${input.acBrand || 'Not specified'}\nService: ${input.requestedService}\nProblem: ${input.problemDescription || 'N/A'}`,
+      text: `Customer: ${input.customerName}\nWhatsApp: ${input.whatsapp}\nCity: ${input.city} (${input.pinCode || 'N/A'})\nLocality: ${input.locality || 'N/A'}\nBrand: ${input.acBrand || 'Not specified'}\nAC Type: ${input.acType || 'Not specified'}\nService: ${input.requestedService}\nProblem: ${input.problemDescription || 'N/A'}`,
     });
 
     let conversionEvent: ActivityEventRecord | null = null;
@@ -120,8 +124,8 @@ export async function POST(req: NextRequest) {
         leadCode,
         companyId: company.id,
         customerName: input.customerName,
-        phone: input.phone,
-        whatsapp: input.whatsapp || input.phone.replace(/\D/g, ''),
+        phone: input.phone || input.whatsapp.replace(/\D/g, ''),
+        whatsapp: input.whatsapp.replace(/\D/g, ''),
         email: input.email || '',
         city: input.city,
         locality: input.locality || '',

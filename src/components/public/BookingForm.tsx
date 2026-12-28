@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, MessageCircle, Loader2, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Loader2 } from 'lucide-react';
 import { bookingFormSchema, type BookingFormValues } from '@/lib/validation';
 import { Button, Input, Select, Textarea } from '@/components/ui/primitives';
 import type { AcTypeRecord, BrandRecord, CompanyRecord, LocationRecord, ServiceRecord } from '@/lib/types';
@@ -31,7 +31,6 @@ export function BookingForm({
   source?: BookingFormValues['source'];
   landingPage?: string;
 }) {
-  const [challenge] = useState({ a: 4, b: 3, expected: '7' });
   const [submitError, setSubmitError] = useState('');
   const [submittedResult, setSubmittedResult] = useState<{
     leadCode: string;
@@ -43,17 +42,13 @@ export function BookingForm({
     register,
     handleSubmit,
     reset,
-    setValue,
-    getValues,
     formState: { errors, isSubmitting },
   } = useForm<BookingFormValues>({
     resolver: zodResolver(bookingFormSchema) as never,
     defaultValues: {
       companyId: company.id,
       customerName: '',
-      phone: '',
       whatsapp: '',
-      email: '',
       city: defaultCity || company.city,
       locality: '',
       pinCode: '',
@@ -61,21 +56,11 @@ export function BookingForm({
       acType: acTypes[0]?.name || 'Split AC',
       requestedService: defaultService || services[0]?.name || 'AC Repair',
       problemDescription: '',
-      preferredDate: '',
-      preferredTime: '11:00 AM – 01:00 PM',
       source,
       landingPage,
-      captchaChallengeAnswer: '',
-      captchaExpected: challenge.expected,
       honeypot: '',
     },
   });
-
-  useEffect(() => {
-    if (!getValues('preferredDate')) {
-      setValue('preferredDate', new Date().toISOString().slice(0, 10));
-    }
-  }, [getValues, setValue]);
 
   const onSubmit = async (values: BookingFormValues) => {
     setSubmitError('');
@@ -146,10 +131,10 @@ export function BookingForm({
       <input type="hidden" {...register('companyId')} />
       <input type="hidden" {...register('source')} />
       <input type="hidden" {...register('landingPage')} />
-      <input type="hidden" {...register('captchaExpected')} />
       <input type="text" tabIndex={-1} autoComplete="off" className="hidden" {...register('honeypot')} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Customer Name */}
         <div>
           <label htmlFor="bf-name" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Customer Name *
@@ -160,33 +145,18 @@ export function BookingForm({
           )}
         </div>
 
-        <div>
-          <label htmlFor="bf-phone" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Mobile Number *
-          </label>
-          <Input id="bf-phone" type="tel" placeholder="+91 83694 65357" {...register('phone')} />
-          {errors.phone && (
-            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.phone.message}</p>
-          )}
-        </div>
-
+        {/* WhatsApp Number */}
         <div>
           <label htmlFor="bf-whatsapp" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            WhatsApp Number
+            WhatsApp Number *
           </label>
-          <Input id="bf-whatsapp" type="tel" placeholder="Same as mobile if blank" {...register('whatsapp')} />
-        </div>
-
-        <div>
-          <label htmlFor="bf-email" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Email Address
-          </label>
-          <Input id="bf-email" type="email" placeholder="you@example.com" {...register('email')} />
-          {errors.email && (
-            <p className="text-xs text-red-400 mt-1">{errors.email.message}</p>
+          <Input id="bf-whatsapp" type="tel" placeholder="+91 83694 65357" {...register('whatsapp')} />
+          {errors.whatsapp && (
+            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.whatsapp.message}</p>
           )}
         </div>
 
+        {/* City */}
         <div>
           <label htmlFor="bf-city" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             City *
@@ -199,28 +169,11 @@ export function BookingForm({
             ))}
           </Select>
           {errors.city && (
-            <p className="text-xs text-red-400 mt-1">{errors.city.message}</p>
+            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.city.message}</p>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="bf-locality" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-              Locality
-            </label>
-            <Input id="bf-locality" placeholder="e.g. Andheri West" {...register('locality')} />
-          </div>
-          <div>
-            <label htmlFor="bf-pin" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-              PIN Code
-            </label>
-            <Input id="bf-pin" placeholder="400053" {...register('pinCode')} />
-            {errors.pinCode && (
-              <p className="text-xs text-[var(--status-danger)] mt-1">{errors.pinCode.message}</p>
-            )}
-          </div>
-        </div>
-
+        {/* Service Required */}
         <div>
           <label htmlFor="bf-service" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Service Required *
@@ -234,54 +187,56 @@ export function BookingForm({
           </Select>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="bf-brand" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-              AC Brand
-            </label>
-            <Select id="bf-brand" {...register('acBrand')}>
-              <option value="">Any / Not Sure</option>
-              {brands.map((b) => (
-                <option key={b.id} value={b.name}>
-                  {b.name}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <div>
-            <label htmlFor="bf-type" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-              AC Type
-            </label>
-            <Select id="bf-type" {...register('acType')}>
-              {acTypes.map((t) => (
-                <option key={t.id} value={t.name}>
-                  {t.name}
-                </option>
-              ))}
-            </Select>
-          </div>
+        {/* Locality */}
+        <div>
+          <label htmlFor="bf-locality" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+            Locality
+          </label>
+          <Input id="bf-locality" placeholder="e.g. Andheri West" {...register('locality')} />
         </div>
 
+        {/* PIN Code */}
         <div>
-          <label htmlFor="bf-date" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Preferred Date
+          <label htmlFor="bf-pin" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+            PIN Code
           </label>
-          <Input id="bf-date" type="date" {...register('preferredDate')} />
+          <Input id="bf-pin" placeholder="400053" {...register('pinCode')} />
+          {errors.pinCode && (
+            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.pinCode.message}</p>
+          )}
         </div>
 
+        {/* AC Brand */}
         <div>
-          <label htmlFor="bf-time" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Preferred Time Slot
+          <label htmlFor="bf-brand" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+            AC Brand
           </label>
-          <Select id="bf-time" {...register('preferredTime')}>
-            <option value="09:00 AM – 11:00 AM">09:00 AM – 11:00 AM</option>
-            <option value="11:00 AM – 01:00 PM">11:00 AM – 01:00 PM</option>
-            <option value="02:00 PM – 05:00 PM">02:00 PM – 05:00 PM</option>
-            <option value="05:00 PM – 08:00 PM">05:00 PM – 08:00 PM</option>
+          <Select id="bf-brand" {...register('acBrand')}>
+            <option value="">Any / Not Sure</option>
+            {brands.map((b) => (
+              <option key={b.id} value={b.name}>
+                {b.name}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        {/* AC Type */}
+        <div>
+          <label htmlFor="bf-type" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+            AC Type
+          </label>
+          <Select id="bf-type" {...register('acType')}>
+            {acTypes.map((t) => (
+              <option key={t.id} value={t.name}>
+                {t.name}
+              </option>
+            ))}
           </Select>
         </div>
       </div>
 
+      {/* Problem Description — full width */}
       <div>
         <label htmlFor="bf-problem" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
           Problem Description
@@ -294,26 +249,7 @@ export function BookingForm({
         />
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 border-t border-[var(--border-subtle)]">
-        <div className="max-w-xs">
-          <label
-            htmlFor="bf-captcha"
-            className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] mb-1.5"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-secondary)]" aria-hidden="true" />
-            <span>Security Check: What is {challenge.a} + {challenge.b}? *</span>
-          </label>
-          <Input
-            id="bf-captcha"
-            placeholder="Enter sum"
-            className="w-36"
-            {...register('captchaChallengeAnswer')}
-          />
-          {errors.captchaChallengeAnswer && (
-            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.captchaChallengeAnswer.message}</p>
-          )}
-        </div>
-
+      <div className="flex justify-end pt-2 border-t border-[var(--border-subtle)]">
         <Button type="submit" size="lg" disabled={isSubmitting}>
           {isSubmitting ? (
             <>
