@@ -46,7 +46,7 @@ export default async function BlogIndexPage() {
               <div>
                 <div className="relative h-44 w-full bg-[var(--bg-secondary)]">
                   <Image
-                    src={post.featuredImage || '/images/service-deep-cleaning.jpg'}
+                    src={post.featuredImage || '/images/mumbai-ac-deep-cleaning.jpg'}
                     alt={post.title}
                     fill
                     referrerPolicy="no-referrer"

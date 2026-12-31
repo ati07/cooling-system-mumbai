@@ -114,7 +114,7 @@ export default async function HomePage() {
 
             <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-[420px] rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-card)]">
               <Image
-                src="/images/hero-ac-technician.jpg"
+                src="/images/mumbai-ac-technician.jpg"
                 alt="HVAC technician inspecting a modern dark split air conditioner"
                 fill
                 priority
@@ -271,7 +271,7 @@ export default async function HomePage() {
           <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card overflow-hidden flex flex-col">
             <div className="relative h-56 w-full">
               <Image
-                src="/images/service-ac-installation.jpg"
+                src="/images/mumbai-ac-installation.jpg"
                 alt="Residential split and inverter AC outdoor unit installation"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -311,7 +311,7 @@ export default async function HomePage() {
           <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card overflow-hidden flex flex-col">
             <div className="relative h-56 w-full">
               <Image
-                src="/images/commercial-hvac-system.jpg"
+                src="/images/mumbai-commercial-hvac.jpg"
                 alt="Commercial rooftop VRF and central ducted HVAC infrastructure"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

@@ -231,7 +231,7 @@ export default async function FlatSeoOrServicePage({
 
               <div className="lg:col-span-5 relative min-h-[260px] rounded-xl overflow-hidden border border-[var(--border-strong)]">
                 <Image
-                  src={linkedService?.imageUrl || '/images/hero-ac-technician.jpg'}
+                  src={linkedService?.imageUrl || '/images/mumbai-ac-technician.jpg'}
                   alt={seoPage.h1}
                   fill
                   priority
@@ -437,7 +437,7 @@ export default async function FlatSeoOrServicePage({
 
               <div className="lg:col-span-5 relative min-h-[260px] rounded-xl overflow-hidden border border-[var(--border-strong)]">
                 <Image
-                  src={service.imageUrl || '/images/hero-ac-technician.jpg'}
+                  src={service.imageUrl || '/images/mumbai-ac-technician.jpg'}
                   alt={service.name}
                   fill
                   priority

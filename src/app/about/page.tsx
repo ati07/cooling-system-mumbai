@@ -34,7 +34,7 @@ export default async function AboutPage() {
           </div>
           <div className="lg:col-span-5 relative min-h-[260px] rounded-xl overflow-hidden border border-[var(--border-strong)]">
             <Image
-              src="/images/service-deep-cleaning.jpg"
+              src="/images/mumbai-ac-deep-cleaning.jpg"
               alt="HVAC engineer calibrating split AC coil pressure"
               fill
               referrerPolicy="no-referrer"

@@ -97,7 +97,7 @@ export default async function BlogDetailPage({
 
           <div className="relative h-64 sm:h-80 w-full rounded-xl overflow-hidden border border-[var(--border-strong)]">
             <Image
-              src={post.featuredImage || '/images/service-deep-cleaning.jpg'}
+              src={post.featuredImage || '/images/mumbai-ac-deep-cleaning.jpg'}
               alt={post.title}
               fill
               priority

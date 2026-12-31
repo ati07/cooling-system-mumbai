@@ -120,7 +120,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '45–75 mins',
     warrantyText: '30-day repair workmanship warranty',
     category: 'residential',
-    imageUrl: '/images/hero-ac-technician.jpg',
+    imageUrl: '/images/mumbai-ac-technician.jpg',
     checklist: ['Voltage & amp draw verification', 'Thermostat & sensor resistance check', 'Blower wheel & drain inspection', 'Post-repair temperature delta test'],
   },
   {
@@ -132,7 +132,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '90–150 mins',
     warrantyText: '60-day installation warranty',
     category: 'residential',
-    imageUrl: '/images/service-ac-installation.jpg',
+    imageUrl: '/images/mumbai-ac-installation.jpg',
     checklist: ['Spirit-level mounting plate alignment', 'Torque-calibrated flare joints', 'Vacuum pump moisture removal', 'Drain slope & leak verification'],
   },
   {
@@ -144,7 +144,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '45–60 mins',
     warrantyText: 'Gas lock-in pressure verified',
     category: 'residential',
-    imageUrl: '/images/service-ac-installation.jpg',
+    imageUrl: '/images/mumbai-ac-installation.jpg',
     checklist: ['Refrigerant pump-down to condenser', 'Flare nut sealing & cap protection', 'Bracket & piping safe removal', 'Unit packaging readiness check'],
   },
   {
@@ -156,7 +156,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '45 mins',
     warrantyText: '30-day service assurance',
     category: 'residential',
-    imageUrl: '/images/service-deep-cleaning.jpg',
+    imageUrl: '/images/mumbai-ac-deep-cleaning.jpg',
     checklist: ['Air filter & louver sanitization', 'Evaporator & condenser coil wash', 'Drain tray & pipe pressure flush', 'Grill temperature measurement'],
   },
   {
@@ -168,7 +168,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '60–75 mins',
     warrantyText: '30-day cooling & zero-leak assurance',
     category: 'residential',
-    imageUrl: '/images/service-deep-cleaning.jpg',
+    imageUrl: '/images/mumbai-ac-deep-cleaning.jpg',
     checklist: ['Waterproof service jacket setup', 'Alkaline coil foam application', 'High-pressure jet fin & blower wash', 'Condenser coil pressure rinse'],
   },
   {
@@ -180,7 +180,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '75–120 mins',
     warrantyText: '90-day refrigerant seal warranty',
     category: 'residential',
-    imageUrl: '/images/service-deep-cleaning.jpg',
+    imageUrl: '/images/mumbai-ac-deep-cleaning.jpg',
     checklist: ['Nitrogen leak detection at 350+ PSI', 'Flare/brazing leak rectification', '30-minute deep vacuum evacuation', 'Digital scale R32/R410A/R22 recharge'],
   },
   {
@@ -192,7 +192,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '45–90 mins',
     warrantyText: '30-day leak-free warranty',
     category: 'residential',
-    imageUrl: '/images/hero-ac-technician.jpg',
+    imageUrl: '/images/mumbai-ac-technician.jpg',
     checklist: ['Nitrogen pressure & soap-bubble trace', 'Copper brazing / flare replacement', 'Drain line vacuum unclogging', 'Insulation sleeve sealing'],
   },
   {
@@ -204,7 +204,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '1–2 days (bench test)',
     warrantyText: '90-day PCB repair warranty',
     category: 'residential',
-    imageUrl: '/images/hero-ac-technician.jpg',
+    imageUrl: '/images/mumbai-ac-technician.jpg',
     checklist: ['Error code & DC bus check', 'IPM, bridge rectifier & sensor test', 'Bench load simulation', 'Surge-safe reinstallation'],
   },
   {
@@ -216,7 +216,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '2–4 hours',
     warrantyText: '90-day workmanship warranty',
     category: 'residential',
-    imageUrl: '/images/service-ac-installation.jpg',
+    imageUrl: '/images/mumbai-ac-installation.jpg',
     checklist: ['Winding resistance & ground check', 'Run capacitor & OLP testing', 'Nitrogen-purged brazing', 'Vacuum & fresh refrigerant charge'],
   },
   {
@@ -228,7 +228,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '45 mins',
     warrantyText: '30-day drain flow guarantee',
     category: 'residential',
-    imageUrl: '/images/service-deep-cleaning.jpg',
+    imageUrl: '/images/mumbai-ac-deep-cleaning.jpg',
     checklist: ['Drain pan inspection', 'High-pressure line clearing', 'Gradient & insulation check', 'Water pour flow test'],
   },
   {
@@ -240,7 +240,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '60 mins',
     warrantyText: '30-day checkup assurance',
     category: 'residential',
-    imageUrl: '/images/hero-ac-technician.jpg',
+    imageUrl: '/images/mumbai-ac-technician.jpg',
     checklist: ['Electrical terminal tightening', 'Coil & blower hygiene treatment', 'Static pressure & amp draw log', 'Performance scorecard report'],
   },
   {
@@ -252,7 +252,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '12-month coverage',
     warrantyText: 'Priority 4-hour SLA response',
     category: 'commercial',
-    imageUrl: '/images/commercial-hvac-system.jpg',
+    imageUrl: '/images/mumbai-commercial-hvac.jpg',
     checklist: ['Scheduled seasonal wet servicing', 'Priority breakdown dispatch', 'Preventive health reports', 'Transparent parts billing'],
   },
   {
@@ -264,7 +264,7 @@ const SERVICES_BASE: Array<{
     estimatedDuration: '2–4 hours',
     warrantyText: 'Commercial SLA compliance',
     category: 'commercial',
-    imageUrl: '/images/commercial-hvac-system.jpg',
+    imageUrl: '/images/mumbai-commercial-hvac.jpg',
     checklist: ['VRF/ductable superheat & subcooling check', 'Condensate lift pump descaling', 'AHU belt & bearing inspection', 'After-hours servicing option'],
   },
 ];
@@ -354,7 +354,7 @@ const BLOG_TOPICS = [
     category: 'Maintenance Guides',
     readingMinutes: 5,
     excerpt: 'Learn why bi-annual wet servicing protects compressor life, cuts power bills by up to 15%, and prevents mid-summer breakdowns.',
-    image: '/images/service-deep-cleaning.jpg',
+    image: '/images/mumbai-ac-deep-cleaning.jpg',
   },
   {
     slug: 'split-ac-vs-window-ac',
@@ -362,7 +362,7 @@ const BLOG_TOPICS = [
     category: 'Buying & Installation',
     readingMinutes: 6,
     excerpt: 'An objective engineering comparison of split and window air conditioners covering room layout, energy star ratings, and serviceability.',
-    image: '/images/service-ac-installation.jpg',
+    image: '/images/mumbai-ac-installation.jpg',
   },
   {
     slug: 'signs-your-ac-needs-repair',
@@ -370,7 +370,7 @@ const BLOG_TOPICS = [
     category: 'Troubleshooting',
     readingMinutes: 4,
     excerpt: 'From ice formation on copper lines to warm airflow and tripping MCBs, identify critical AC symptoms before compressor damage occurs.',
-    image: '/images/hero-ac-technician.jpg',
+    image: '/images/mumbai-ac-technician.jpg',
   },
   {
     slug: 'how-ac-gas-refilling-works',
@@ -378,7 +378,7 @@ const BLOG_TOPICS = [
     category: 'Technical Guides',
     readingMinutes: 6,
     excerpt: 'Why refrigerant never gets consumed during normal operation—and the exact 4-step leak-repair and digital charging workflow technicians must follow.',
-    image: '/images/service-deep-cleaning.jpg',
+    image: '/images/mumbai-ac-deep-cleaning.jpg',
   },
   {
     slug: 'common-ac-cooling-problems',
@@ -386,7 +386,7 @@ const BLOG_TOPICS = [
     category: 'Troubleshooting',
     readingMinutes: 5,
     excerpt: 'Understand the root causes behind low cooling: clogged evaporator fins, weak run capacitors, blocked condenser airflow, and low refrigerant.',
-    image: '/images/hero-ac-technician.jpg',
+    image: '/images/mumbai-ac-technician.jpg',
   },
   {
     slug: 'ac-installation-checklist',
@@ -394,7 +394,7 @@ const BLOG_TOPICS = [
     category: 'Buying & Installation',
     readingMinutes: 5,
     excerpt: 'Verify copper pipe wall thickness, drainage gradient, vacuuming time, and dedicated stabilizer sizing before signing off an installation.',
-    image: '/images/service-ac-installation.jpg',
+    image: '/images/mumbai-ac-installation.jpg',
   },
   {
     slug: 'inverter-ac-maintenance',
@@ -402,7 +402,7 @@ const BLOG_TOPICS = [
     category: 'Maintenance Guides',
     readingMinutes: 5,
     excerpt: 'Inverter ACs deliver high efficiency when protected from voltage spikes and condenser dust buildup. Here is how to maintain them properly.',
-    image: '/images/service-deep-cleaning.jpg',
+    image: '/images/mumbai-ac-deep-cleaning.jpg',
   },
   {
     slug: 'how-to-reduce-electricity-consumption',
@@ -410,7 +410,7 @@ const BLOG_TOPICS = [
     category: 'Energy Efficiency',
     readingMinutes: 4,
     excerpt: 'Setpoints at 24°C–25°C, monthly mesh filter rinses, shaded outdoor units, and proper door sealing cut peak summer kWh usage.',
-    image: '/images/commercial-hvac-system.jpg',
+    image: '/images/mumbai-commercial-hvac.jpg',
   },
   {
     slug: 'ac-maintenance-before-summer',
@@ -418,7 +418,7 @@ const BLOG_TOPICS = [
     category: 'Maintenance Guides',
     readingMinutes: 4,
     excerpt: 'Prepare your home or office HVAC system before peak temperatures arrive with coil sanitization, drain flushing, and capacitor checks.',
-    image: '/images/service-deep-cleaning.jpg',
+    image: '/images/mumbai-ac-deep-cleaning.jpg',
   },
   {
     slug: 'when-should-you-replace-your-ac',
@@ -426,7 +426,7 @@ const BLOG_TOPICS = [
     category: 'Buying & Installation',
     readingMinutes: 5,
     excerpt: 'Use the 50% repair-cost rule, compressor age, R22 phase-out considerations, and ISEER efficiency gains to make a sound replacement decision.',
-    image: '/images/commercial-hvac-system.jpg',
+    image: '/images/mumbai-commercial-hvac.jpg',
   },
 ];
 
@@ -800,7 +800,7 @@ export function buildInitialDataset(): PlatformDataset {
         canonicalUrl: `/${tpl.slug}/`,
         ogTitle: `${tpl.h1} | ${company.name}`,
         ogDescription: generatedCopy.summary,
-        ogImage: svcObj?.imageUrl || '/images/hero-ac-technician.jpg',
+        ogImage: svcObj?.imageUrl || '/images/mumbai-ac-technician.jpg',
         robotsDirective: 'index, follow',
         schemaTypes: ['Organization', 'HVACBusiness', 'Service', 'BreadcrumbList', 'FAQPage'],
         createdAt: daysAgoIso(45),

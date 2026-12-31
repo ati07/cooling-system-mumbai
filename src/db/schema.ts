@@ -461,7 +461,7 @@ export const blogPosts = pgTable(
     reviewerName: text('reviewer_name').notNull(),
     category: text('category').notNull(),
     tags: jsonb('tags').$type<string[]>().default([]),
-    featuredImage: text('featured_image').default('/images/service-deep-cleaning.jpg'),
+    featuredImage: text('featured_image').default('/images/mumbai-ac-deep-cleaning.jpg'),
     readingMinutes: integer('reading_minutes').notNull().default(5),
     seoTitle: text('seo_title').notNull(),
     metaDescription: text('meta_description').notNull(),
