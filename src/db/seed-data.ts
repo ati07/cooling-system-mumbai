@@ -88,15 +88,15 @@ const SEED_COMPANIES: CompanyRecord[] = [
 ];
 
 const AC_TYPES_BASE: Array<{ name: string; slug: string; category: 'residential' | 'commercial'; description: string }> = [
-  { name: 'Split AC', slug: 'split-ac', category: 'residential', description: 'Wall-mounted residential and office indoor/outdoor split cooling systems (0.8–2.5 Ton).' },
-  { name: 'Window AC', slug: 'window-ac', category: 'residential', description: 'Single-chassis window-mounted air conditioners with compact condenser and evaporator.' },
-  { name: 'Inverter AC', slug: 'inverter-ac', category: 'residential', description: 'Variable-speed BLDC compressor systems requiring precision PCB and refrigerant pressure tuning.' },
-  { name: 'Non-Inverter AC', slug: 'non-inverter-ac', category: 'residential', description: 'Fixed-speed rotary and reciprocating compressor air conditioners.' },
-  { name: 'Cassette AC', slug: 'cassette-ac', category: 'commercial', description: 'Ceiling-recessed 4-way and round-flow commercial cassette units for offices and retail.' },
-  { name: 'Tower AC', slug: 'tower-ac', category: 'commercial', description: 'Floor-standing high-airflow cooling units for halls, showrooms, and banquet spaces.' },
-  { name: 'Ductable AC', slug: 'ductable-ac', category: 'commercial', description: 'Concealed split ducted units distributing conditioned air across multiple zones.' },
-  { name: 'Central AC', slug: 'central-ac', category: 'commercial', description: 'Chiller, AHU, and package central HVAC infrastructure for multi-floor buildings.' },
-  { name: 'Commercial HVAC', slug: 'commercial-hvac', category: 'commercial', description: 'VRV/VRF variable refrigerant flow networks and industrial thermal management systems.' },
+  { name: 'Split AC', slug: 'split-ac', category: 'residential', description: 'Wall-mounted split units dominate Mumbai apartments — coastal salt air accelerates outdoor coil corrosion, making anti-corrosion coating essential on every service.' },
+  { name: 'Window AC', slug: 'window-ac', category: 'residential', description: 'Single-chassis window ACs common in older Mumbai buildings and chawls; high-rise facade bracket alignment and wall-seal integrity are critical for safe operation.' },
+  { name: 'Inverter AC', slug: 'inverter-ac', category: 'residential', description: 'Variable-speed BLDC compressors handle Mumbai\'s near-constant 9-month cooling load; PCB protection and refrigerant seal checks are critical in humid coastal conditions.' },
+  { name: 'Non-Inverter AC', slug: 'non-inverter-ac', category: 'residential', description: 'Fixed-speed rotary compressors widely installed in Mumbai\'s older residential stock; stable supply voltage and clean capacitors are key to reliable operation.' },
+  { name: 'Cassette AC', slug: 'cassette-ac', category: 'commercial', description: 'Ceiling-recessed 4-way cassette units standard across Mumbai\'s commercial towers, co-working spaces, and clinics — condensate pump servicing is critical in high-humidity months.' },
+  { name: 'Tower AC', slug: 'tower-ac', category: 'commercial', description: 'Floor-standing high-airflow units used in Mumbai showrooms, wedding venues, and large drawing rooms where wall mounting is not feasible.' },
+  { name: 'Ductable AC', slug: 'ductable-ac', category: 'commercial', description: 'Concealed ducted splits preferred in luxury Mumbai flats and BKC/Powai corporate offices — duct leak testing and drain routing inspections are essential each monsoon.' },
+  { name: 'Central AC', slug: 'central-ac', category: 'commercial', description: 'Chiller and AHU-based central HVAC serving Mumbai\'s commercial complexes, hospitals, and hotels — corrosion protection on chiller tubes is mandatory in sea-facing installations.' },
+  { name: 'Commercial HVAC', slug: 'commercial-hvac', category: 'commercial', description: 'VRV/VRF systems widely deployed across Mumbai\'s IT parks and high-rise towers — multi-zone refrigerant balancing and outdoor unit anti-corrosion treatment required annually.' },
 ];
 
 const SERVICES_BASE: Array<{
@@ -114,8 +114,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Repair',
     slug: 'ac-repair',
-    shortDescription: 'Root-cause fault diagnosis for low cooling, noise, tripping, and sensor faults.',
-    fullDescription: 'Comprehensive mechanical and electrical inspection covering capacitor testing, thermistor calibration, fan motor diagnostics, and airflow balancing.',
+    shortDescription: 'Fault diagnosis for low cooling, compressor tripping, water drips, and noise across Mumbai\'s coastal and high-rise AC installations.',
+    fullDescription: 'Mumbai\'s salt-laden sea air corrodes capacitors, fan motor terminals, and PCB contacts faster than inland cities. Our technicians perform capacitor testing, thermistor calibration, blower diagnostics, and airflow balancing calibrated for coastal operating conditions.',
     startingPriceInr: 349,
     estimatedDuration: '45–75 mins',
     warrantyText: '30-day repair workmanship warranty',
@@ -126,8 +126,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Installation',
     slug: 'ac-installation',
-    shortDescription: 'Laser-leveled indoor mounting, copper flaring, vacuuming, and pressure commissioning.',
-    fullDescription: 'Standard and core-drilled split or window AC installation using precision torque flaring, 500-micron vacuum evacuation, and insulated drain routing.',
+    shortDescription: 'High-rise facade mounting, corrosion-resistant copper flaring, 500-micron vacuuming, and pressure commissioning across Mumbai localities.',
+    fullDescription: 'Mumbai installations require corrosion-resistant copper pipe sleeving, safe high-rise bracket rigging above the 5th floor, and moisture-barrier insulation on all flare joints. We vacuum to 500 microns and pressure-commission every unit before handover.',
     startingPriceInr: 1499,
     estimatedDuration: '90–150 mins',
     warrantyText: '60-day installation warranty',
@@ -138,8 +138,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Uninstallation',
     slug: 'ac-uninstallation',
-    shortDescription: 'Safe refrigerant pump-down and damage-free dismantling for relocation.',
-    fullDescription: 'Controlled refrigerant recovery into the outdoor condenser before disconnecting copper lines, electrical cables, and wall brackets.',
+    shortDescription: 'Safe refrigerant pump-down and damage-free dismantling for Mumbai flat relocations and building renovation projects.',
+    fullDescription: 'Controlled refrigerant recovery into the outdoor condenser before disconnecting copper lines, carefully removing brackets from Mumbai building facades, and protecting wall surfaces and tiles during full dismantling.',
     startingPriceInr: 699,
     estimatedDuration: '45–60 mins',
     warrantyText: 'Gas lock-in pressure verified',
@@ -150,8 +150,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC General Servicing',
     slug: 'ac-general-servicing',
-    shortDescription: 'Preventive filter wash, fin brushing, drain flush, and cooling performance audit.',
-    fullDescription: 'Routine seasonal maintenance restoring airflow efficiency, lowering compressor amp draw, and preventing foul odors.',
+    shortDescription: 'Monsoon-ready filter wash, fin brushing, drain flush, and cooling audit — essential before and after Mumbai\'s heavy rainy season.',
+    fullDescription: 'Mumbai\'s humidity and monsoon rains clog drain pans and breed mold in evaporator fins within weeks. Our seasonal service restores airflow efficiency, lowers compressor amp draw, and eliminates the foul post-monsoon odors common in coastal city homes.',
     startingPriceInr: 499,
     estimatedDuration: '45 mins',
     warrantyText: '30-day service assurance',
@@ -162,8 +162,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Deep Cleaning',
     slug: 'ac-deep-cleaning',
-    shortDescription: 'High-pressure foam-jet cleaning with waterproof jacket covering coil, blower, and tray.',
-    fullDescription: 'Multi-stage foam-jet hydro cleaning removing stubborn biofilm, mold, and dust buildup from deep evaporator fins and cross-flow blower blades.',
+    shortDescription: 'Foam-jet deep cleaning removing Mumbai\'s coastal biofilm, monsoon mold, and salt deposits from evaporator coils, blower wheels, and drain trays.',
+    fullDescription: 'Mumbai\'s humid sea air breeds aggressive mold and biofilm inside evaporator coils within a single monsoon season. Our multi-stage foam-jet hydro cleaning uses alkaline coil treatment, high-pressure fin wash, and cross-flow blower cleaning — with a waterproof jacket protecting your wall and floor.',
     startingPriceInr: 699,
     estimatedDuration: '60–75 mins',
     warrantyText: '30-day cooling & zero-leak assurance',
@@ -174,8 +174,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Gas Refilling',
     slug: 'ac-gas-filling',
-    shortDescription: 'Nitrogen leak testing, vacuuming, and exact-weight R32, R410A, or R22 refrigerant charge.',
-    fullDescription: 'We never top up leaking systems blindly. Every gas refill includes nitrogen pressure testing, flare/brazing leak sealing, deep vacuuming, and digital-scale charging.',
+    shortDescription: 'Nitrogen leak test, flare rectification, and digital-scale R32 or R410A recharge — no blind top-ups in Mumbai\'s high-humidity, salt-corrosion environment.',
+    fullDescription: 'In Mumbai\'s coastal climate, copper flare joints and U-bends corrode faster than inland cities, causing slow refrigerant leaks every 2–3 years. We nitrogen-test at 350+ PSI, braze or re-flare every leak point, deep vacuum, then digitally weigh the exact R32, R410A, or R22 charge.',
     startingPriceInr: 2299,
     estimatedDuration: '75–120 mins',
     warrantyText: '90-day refrigerant seal warranty',
@@ -186,8 +186,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Leakage Repair',
     slug: 'ac-leakage-repair',
-    shortDescription: 'Pinpointing indoor water drips or refrigerant micro-leaks at coils and U-bends.',
-    fullDescription: 'Solves indoor water dripping caused by choked drain pipes, cracked trays, or frozen coils, as well as copper hairpin refrigerant leaks.',
+    shortDescription: 'Tracing indoor water drips and refrigerant micro-leaks common in Mumbai high-rise AC systems during monsoon and humid coastal months.',
+    fullDescription: 'Mumbai\'s monsoon season overwhelms undersized drain pipes and causes algae blockages within weeks, leading to indoor wall seepage and tray overflow. We clear blockages with pressurized flushing, correct drain gradients, and seal copper hairpin refrigerant leaks with nitrogen brazing.',
     startingPriceInr: 599,
     estimatedDuration: '45–90 mins',
     warrantyText: '30-day leak-free warranty',
@@ -198,8 +198,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC PCB Repair',
     slug: 'ac-pcb-repair',
-    shortDescription: 'Component-level inverter & non-inverter circuit board diagnostics and error code fixes.',
-    fullDescription: 'Board-level troubleshooting for IPM modules, relays, SMPS transformers, communication errors, and voltage surge damage across inverter ACs.',
+    shortDescription: 'Inverter PCB diagnostics and error code fixes — especially critical after Mumbai\'s monsoon voltage fluctuations and sea-salt corrosion on board contacts.',
+    fullDescription: 'Mumbai\'s monsoon season brings frequent voltage surges and power cuts that damage IPM modules, SMPS transformers, and communication boards. Salt air also corrodes exposed PCB contacts. Our bench-level diagnostics cover relay testing, DC bus checks, and surge-safe reinstallation.',
     startingPriceInr: 1499,
     estimatedDuration: '1–2 days (bench test)',
     warrantyText: '90-day PCB repair warranty',
@@ -210,8 +210,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Compressor Repair',
     slug: 'ac-compressor-repair',
-    shortDescription: 'Compressor winding test, capacitor replacement, overload relay, and unit swaps.',
-    fullDescription: 'Accurate megameter insulation testing, locked-rotor amp analysis, and OEM-spec rotary/inverter compressor replacement with nitrogen-purged brazing.',
+    shortDescription: 'Compressor winding test, capacitor swap, and OEM replacement built for Mumbai\'s near-continuous 9-month compressor running cycle.',
+    fullDescription: 'Mumbai ACs run almost year-round, putting extreme wear on compressor windings and start capacitors. Our megameter insulation testing, locked-rotor amp analysis, and nitrogen-purged OEM compressor replacement restores full cooling output with a 90-day workmanship warranty.',
     startingPriceInr: 1899,
     estimatedDuration: '2–4 hours',
     warrantyText: '90-day workmanship warranty',
@@ -222,8 +222,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Drainage Repair',
     slug: 'ac-drainage-repair',
-    shortDescription: 'Gravity slope correction, pressurized line clearing, and condensate pump servicing.',
-    fullDescription: 'Eliminates indoor wall seepage and tray overflow using pressurized flushing, anti-algae tablets, and properly pitched PVC drain routing.',
+    shortDescription: 'Monsoon drain overflow and choked condensate pipe repairs — a critical seasonal service for Mumbai flats during and after the rainy season.',
+    fullDescription: 'Mumbai\'s monsoon-season humidity causes algae to block AC drain pipes within weeks, triggering indoor wall seepage and tray overflow. We pressure-flush condensate lines, install anti-algae tablets, correct PVC drain gradients, and seal leaking tray joints to prevent paint and plaster damage.',
     startingPriceInr: 449,
     estimatedDuration: '45 mins',
     warrantyText: '30-day drain flow guarantee',
@@ -234,8 +234,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'AC Maintenance',
     slug: 'ac-maintenance',
-    shortDescription: 'Scheduled bi-annual preventive checkups keeping energy consumption and wear low.',
-    fullDescription: 'Proactive electrical, refrigerant, and thermal efficiency tune-ups tailored for homes, clinics, and offices.',
+    shortDescription: 'Bi-annual preventive maintenance tuned for Mumbai\'s coastal corrosion, monsoon mold risk, and near-year-round cooling load.',
+    fullDescription: 'Mumbai\'s coastal environment demands two servicing cycles — pre-summer (April) for salt and dust deposits, and post-monsoon (October) for mold and moisture buildup. Our scheduled visits include anti-corrosion coil treatment, electrical terminal checks, and a written performance report.',
     startingPriceInr: 599,
     estimatedDuration: '60 mins',
     warrantyText: '30-day checkup assurance',
@@ -246,8 +246,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'Annual Maintenance Contracts',
     slug: 'ac-amc',
-    shortDescription: 'Comprehensive & non-comprehensive yearly AC care plans with priority dispatch.',
-    fullDescription: 'Predictable annual maintenance plans covering 2–4 scheduled wet services, priority breakdown visits, and zero inspection fees.',
+    shortDescription: 'Yearly AC care plans for Mumbai homes and offices — covering pre-summer and post-monsoon services with priority technician dispatch.',
+    fullDescription: 'Mumbai AMC plans include two scheduled wet services aligned to the city\'s climate cycles (April pre-summer and October post-monsoon), priority breakdown dispatch within 4 hours, and transparent parts billing with no hidden inspection charges.',
     startingPriceInr: 2499,
     estimatedDuration: '12-month coverage',
     warrantyText: 'Priority 4-hour SLA response',
@@ -258,8 +258,8 @@ const SERVICES_BASE: Array<{
   {
     name: 'Commercial AC Servicing',
     slug: 'commercial-ac-servicing',
-    shortDescription: 'Cassette, ductable, tower, and VRF/VRV maintenance for offices, clinics, and retail.',
-    fullDescription: 'Dedicated commercial HVAC engineering team handling multi-unit preventative maintenance, AHU filter banks, condensate pumps, and VRF error diagnostics.',
+    shortDescription: 'Cassette, ductable, VRF, and AHU maintenance for Mumbai offices, hospitals, hotels, and high-rise commercial towers.',
+    fullDescription: 'Mumbai\'s commercial sector demands after-hours HVAC maintenance to avoid disrupting operations. Our commercial team handles multi-unit VRF diagnostics, AHU filter bank replacements, condensate pump descaling, anti-corrosion coil treatment, and energy audit reports for BMS-connected buildings.',
     startingPriceInr: 1499,
     estimatedDuration: '2–4 hours',
     warrantyText: 'Commercial SLA compliance',
@@ -358,10 +358,10 @@ const BLOG_TOPICS = [
   },
   {
     slug: 'split-ac-vs-window-ac',
-    title: 'Split AC vs Window AC: Cooling Efficiency, Noise & Installation Cost',
+    title: 'Split AC vs Window AC in Mumbai: What Works in High-Rise & Coastal Homes',
     category: 'Buying & Installation',
     readingMinutes: 6,
-    excerpt: 'An objective engineering comparison of split and window air conditioners covering room layout, energy star ratings, and serviceability.',
+    excerpt: 'How Mumbai\'s high-rise buildings, coastal corrosion, and compact flat layouts should influence your choice between split and window air conditioners.',
     image: '/images/mumbai-ac-installation.jpg',
   },
   {
@@ -869,28 +869,28 @@ export function buildInitialDataset(): PlatformDataset {
     const companyFaqs = [
       {
         category: 'Pricing & Warranty',
-        question: 'Do you provide an estimate before starting AC repair work?',
-        answer: 'Yes. Our technician performs a physical diagnostic check first and shares a clear itemized estimate before replacing any part or refilling refrigerant.',
+        question: 'Do you charge for the diagnostic visit before giving a repair estimate?',
+        answer: 'Our technician conducts a physical diagnostic before quoting any repair cost. For Mumbai\'s coastal and high-rise installations we also inspect for salt-corrosion damage and bracket integrity before confirming the final price — there is no surprise billing.',
       },
       {
         category: 'Gas Refilling',
-        question: 'Why does an AC lose cooling gas and need refilling?',
-        answer: 'Air conditioners operate in a sealed loop and do not consume refrigerant. Gas depletion indicates a flare joint, valve, or copper coil leak that we locate with nitrogen pressure testing before recharging.',
+        question: 'Why do ACs in Mumbai lose refrigerant gas faster than other cities?',
+        answer: 'Mumbai\'s coastal salt air corrodes copper flare joints and U-bends faster than inland cities, causing micro-leaks that deplete refrigerant over 2–3 years. We locate every leak with nitrogen pressure testing before recharging — blind top-ups without fixing the leak are a temporary fix that wastes money.',
       },
       {
         category: 'Servicing',
-        question: 'What is included in foam-jet AC deep cleaning?',
-        answer: 'Foam-jet deep cleaning includes a waterproof jacket guard, alkaline coil foam treatment, high-pressure jet wash of evaporator fins and cross-flow blower, drain line flush, and outdoor condenser wash.',
+        question: 'Why is AC deep cleaning especially important in Mumbai during monsoon?',
+        answer: 'Mumbai\'s monsoon humidity causes mold and biofilm to grow on evaporator fins within weeks, reducing cooling and causing foul odors. Our foam-jet deep cleaning uses a waterproof wall jacket, alkaline coil treatment, high-pressure fin and blower wash, and a drain flush — removing monsoon mold completely.',
       },
       {
         category: 'Brands',
-        question: 'Are you an official brand service center?',
-        answer: `${company.name} operates as an independent multi-brand AC repair and HVAC maintenance company supporting 19+ residential and commercial AC brands.`,
+        question: 'Do you service all AC brands available in Mumbai?',
+        answer: `${company.name} is an independent multi-brand HVAC service provider covering 19+ AC brands across Mumbai, Thane, and Navi Mumbai — including Daikin, Voltas, LG, Samsung, Blue Star, Hitachi, and Carrier. We are not affiliated with any manufacturer.`,
       },
       {
-        category: 'Booking',
-        question: 'How can I book or reschedule an AC technician visit?',
-        answer: `You can submit our online booking form, call ${company.primaryPhone}, or message us on WhatsApp for same-day and next-day time slots.`,
+        category: 'Coverage',
+        question: 'Which Mumbai localities do you cover for same-day AC service?',
+        answer: `We cover all of Greater Mumbai — Andheri, Bandra, Borivali, Powai, Thane West, Navi Mumbai, Malad, Goregaon, Kandivali, Dadar, Worli, Chembur, and 15+ more localities. Call ${company.primaryPhone} or book online and we confirm a technician slot within the hour.`,
       },
     ];
     companyFaqs.forEach((f, idx) => {
@@ -910,28 +910,28 @@ export function buildInitialDataset(): PlatformDataset {
     // 7. Verified Customer Testimonials
     const companyTestimonials = [
       {
-        customerName: 'Raghavendra Mishra',
-        customerRole: 'Homeowner',
+        customerName: 'Deepak Nair',
+        customerRole: 'Homeowner, Andheri West',
         city: company.city,
         serviceName: 'AC Deep Cleaning',
         rating: 5,
-        quote: `Booked foam-jet cleaning for two 1.5 Ton inverter splits. The technician used a protective shroud, cleared a choked drain line, and restored cooling airflow immediately.`,
+        quote: `Called after noticing a damp smell from both bedroom splits during monsoon. The foam-jet cleaning cleared biofilm off the evaporator coils and the technician fixed a clogged drain that was about to cause wall seepage. No smell, full cooling restored in one visit.`,
       },
       {
-        customerName: 'Priya Deshmukh',
-        customerRole: 'Clinic Administrator',
-        city: company.slug === 'coolcraft' ? 'Kanpur' : company.slug === 'metrochill' ? 'Pune' : 'Hyderabad',
+        customerName: 'Sunita Pillai',
+        customerRole: 'Office Manager, Bandra',
+        city: company.city,
         serviceName: 'Commercial AC Servicing',
         rating: 5,
-        quote: `We moved our dental clinic cassette units to an annual maintenance plan. Scheduled visits arrive on time and provide clear coil and amp-draw notes.`,
+        quote: `Three cassette units in our Bandra office had not been serviced in two years. The team arrived after hours to avoid disrupting the workspace, cleaned all units thoroughly, and left a detailed coil condition and amp-draw report. We signed up for the AMC on the spot.`,
       },
       {
-        customerName: 'Ankur Verma',
-        customerRole: 'Apartment Resident',
+        customerName: 'Rahul Kothari',
+        customerRole: 'Apartment Resident, Borivali West',
         city: company.city,
         serviceName: 'AC Gas Refilling',
         rating: 5,
-        quote: `Previous technicians only topped up gas every summer. This team pressurized with nitrogen, fixed the outdoor flare leak, pulled a vacuum, and weighed in R32 properly.`,
+        quote: `Every technician I called just topped up the gas and left. Ziaircooling ran a nitrogen pressure test, found a corroded flare joint near the outdoor unit on my 8th floor flat, brazed it properly, and recharged with the exact R32 weight. Cooling has been perfect for six months now.`,
       },
     ];
     companyTestimonials.forEach((t, idx) => {
