@@ -45,7 +45,7 @@ export const TENANT = {
   // ── Business details ──────────────────────────────────────────────────────
   operatingHours: 'Mon–Sun: 08:00 AM – 09:30 PM',
   emergencyAvailable: true,
-  gstNumber: '27AADCM9012K1Z8',
+  gstNumber: '',
   registrationNumber: 'MH-HVAC-2020-9012',
 
   // ── Domain & SEO ──────────────────────────────────────────────────────────
