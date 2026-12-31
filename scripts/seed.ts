@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
+import { sql } from 'drizzle-orm';
 import * as schema from '../src/db/schema';
 import { buildInitialDataset } from '../src/db/seed-data';
 import { TENANT } from '../src/config/tenant.config';
@@ -187,7 +188,10 @@ async function main() {
           isActive: t.isActive,
         }))
       )
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: schema.acTypes.id,
+        set: { description: sql`excluded.description`, name: sql`excluded.name` },
+      });
   });
 
   // 5 ── Services ──────────────────────────────────────────────────────────────
@@ -214,7 +218,15 @@ async function main() {
           sortOrder: s.sortOrder,
         }))
       )
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: schema.services.id,
+        set: {
+          shortDescription: sql`excluded.short_description`,
+          fullDescription: sql`excluded.full_description`,
+          imageUrl: sql`excluded.image_url`,
+          checklist: sql`excluded.checklist`,
+        },
+      });
   });
 
   // 6 ── AC brands ─────────────────────────────────────────────────────────────
@@ -406,7 +418,14 @@ async function main() {
           sortOrder: f.sortOrder,
         }))
       )
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: schema.faqs.id,
+        set: {
+          category: sql`excluded.category`,
+          question: sql`excluded.question`,
+          answer: sql`excluded.answer`,
+        },
+      });
   });
 
   // 14 ── Testimonials ─────────────────────────────────────────────────────────
@@ -429,7 +448,16 @@ async function main() {
           isPublished: t.isPublished,
         }))
       )
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: schema.testimonials.id,
+        set: {
+          customerName: sql`excluded.customer_name`,
+          customerRole: sql`excluded.customer_role`,
+          city: sql`excluded.city`,
+          serviceName: sql`excluded.service_name`,
+          quote: sql`excluded.quote`,
+        },
+      });
   });
 
   // 15 ── Blog posts ───────────────────────────────────────────────────────────
@@ -459,7 +487,17 @@ async function main() {
           updatedAt: new Date(b.updatedAt),
         }))
       )
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: schema.blogPosts.id,
+        set: {
+          title: sql`excluded.title`,
+          excerpt: sql`excluded.excerpt`,
+          contentMarkdown: sql`excluded.content_markdown`,
+          seoTitle: sql`excluded.seo_title`,
+          metaDescription: sql`excluded.meta_description`,
+          featuredImage: sql`excluded.featured_image`,
+        },
+      });
   });
 
   // 16 ── Notification templates ───────────────────────────────────────────────
