@@ -33,14 +33,14 @@ export const TENANT = {
   email: 'info@ziaircooling.in',
 
   // ── Location ──────────────────────────────────────────────────────────────
-  address: 'Unit 208, Sterling Corporate Park, Andheri East',
+  address: 'Shop No. 5, Sai Darshan Building B, Ram Baug Lane, Near Vijay Sales, Off S. V. Road, Borivali (West)',
   city: 'Mumbai',
   state: 'Maharashtra',
-  pinCode: '400069',
+  pinCode: '400092',
   country: 'India',
-  latitude: 19.076,
-  longitude: 72.8777,
-  googleMapsUrl: 'https://maps.google.com/?q=19.1136,72.8697',
+  latitude: 19.2308,
+  longitude: 72.8567,
+  googleMapsUrl: 'https://maps.google.com/?q=19.2308,72.8567',
 
   // ── Business details ──────────────────────────────────────────────────────
   operatingHours: 'Mon–Sun: 08:00 AM – 09:30 PM',
