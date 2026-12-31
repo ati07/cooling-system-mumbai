@@ -227,10 +227,10 @@ export default async function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] text-balance">
-                19+ AC Brands Supported by Multi-Brand Specialists
+                19+ AC Brands Serviced Across Greater Mumbai
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Independent repair, PCB diagnostics, installation, and servicing for leading inverter and fixed-speed units.
+                Coastal-climate repair and maintenance for inverter splits, window units, and cassette ACs across Andheri, Borivali, Thane, and Navi Mumbai.
               </p>
             </div>
             <Link
@@ -356,15 +356,15 @@ export default async function HomePage() {
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">How Our Service Works</h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-              Four transparent steps from service request to verified cooling performance.
+              Four clear steps — from your first WhatsApp message to a cold-air sign-off, designed for Mumbai's high-rise access and monsoon-season demand.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { step: '01', title: 'Book Online or Call', desc: TENANT.pageContent.howItWorksStep1Desc },
-              { step: '02', title: 'Diagnostic Inspection', desc: 'A background-verified technician checks electrical draw, airflow, and refrigerant pressure.' },
-              { step: '03', title: 'Approve Clear Quote', desc: 'Review itemized labor and spare part charges before any repair or gas recharge begins.' },
-              { step: '04', title: 'Test & Warranty Sign-Off', desc: 'We log supply-air cooling temperature and issue a 30–90 day workmanship warranty.' },
+              { step: '02', title: 'Diagnostic Inspection', desc: 'A certified technician measures supply-air temperature, checks for coastal corrosion on outdoor coils, and tests refrigerant pressure in Mumbai\'s humidity.' },
+              { step: '03', title: 'Approve Clear Quote', desc: 'Receive an itemized quote covering labor, gas refill, or spare parts — confirm before any work begins, with no hidden charges.' },
+              { step: '04', title: 'Test & Warranty Sign-Off', desc: 'We verify outlet cooling temperature, flush drain lines, and issue a 30–90 day workmanship warranty before closing your job.' },
             ].map((item) => (
               <div key={item.step} className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card p-6 space-y-3">
                 <span className="font-mono text-sm font-semibold text-[var(--accent-secondary)] tabular-nums">
@@ -428,9 +428,9 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="flex items-end justify-between gap-4">
             <div className="space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Verified Customer Reviews</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Real Reviews from Mumbai Customers</h2>
               <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Feedback recorded after completed residential and commercial visits.
+                Ratings collected after completed jobs across Mumbai, Thane, and Navi Mumbai localities.
               </p>
             </div>
             <Link href="/reviews/" className="text-sm font-medium text-[var(--accent-secondary)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
@@ -464,9 +464,9 @@ export default async function HomePage() {
       <section className="py-16 bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="space-y-2 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Frequently Asked Questions</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Mumbai AC Service — Common Questions</h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-              Clear answers on diagnostics, refrigerant charging, warranty, and scheduling.
+              Clear answers on coastal gas loss, monsoon drain overflows, high-rise installation charges, and service area coverage across Greater Mumbai.
             </p>
           </div>
           <FaqAccordion items={faqs} />

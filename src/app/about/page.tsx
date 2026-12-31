@@ -82,7 +82,7 @@ export default async function AboutPage() {
           <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card p-6 flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-[var(--status-emerald)] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-              Independent Service Disclosure: {company.name} operates as an independent multi-brand HVAC service provider supporting out-of-warranty and post-installation maintenance across 19+ AC brands. Brand trademarks belong to their respective owners.
+              Independent Service Disclosure: {company.name} operates as an independent multi-brand HVAC service provider in Mumbai and Greater Mumbai, supporting out-of-warranty and post-installation maintenance across 19+ AC brands. We are not affiliated with any manufacturer. Brand trademarks belong to their respective owners.
             </p>
           </div>
         </div>
