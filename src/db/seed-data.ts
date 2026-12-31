@@ -869,28 +869,28 @@ export function buildInitialDataset(): PlatformDataset {
     const companyFaqs = [
       {
         category: 'Pricing & Warranty',
-        question: 'Do you charge for the diagnostic visit before giving a repair estimate?',
-        answer: 'Our technician conducts a physical diagnostic before quoting any repair cost. For Mumbai\'s coastal and high-rise installations we also inspect for salt-corrosion damage and bracket integrity before confirming the final price — there is no surprise billing.',
+        question: 'Is there a charge just to come and check the AC?',
+        answer: `Yes, there's a small diagnostic fee — but it gets adjusted against the repair bill if you go ahead with the work. We won't quote anything without physically checking the unit first. For high-rise flats, we also look for salt corrosion on the outdoor unit, which isn't visible otherwise.`,
       },
       {
         category: 'Gas Refilling',
-        question: 'Why do ACs in Mumbai lose refrigerant gas faster than other cities?',
-        answer: 'Mumbai\'s coastal salt air corrodes copper flare joints and U-bends faster than inland cities, causing micro-leaks that deplete refrigerant over 2–3 years. We locate every leak with nitrogen pressure testing before recharging — blind top-ups without fixing the leak are a temporary fix that wastes money.',
+        question: `My AC was refilled last year but it's already not cooling again. Why?`,
+        answer: `Salt air from the sea slowly corrodes the copper joints, so the gas leaks out through tiny cracks — not from normal use. If we just top up without finding the leak, it'll happen again in a few months. We always do a nitrogen pressure test first to locate the exact spot before recharging.`,
       },
       {
         category: 'Servicing',
-        question: 'Why is AC deep cleaning especially important in Mumbai during monsoon?',
-        answer: 'Mumbai\'s monsoon humidity causes mold and biofilm to grow on evaporator fins within weeks, reducing cooling and causing foul odors. Our foam-jet deep cleaning uses a waterproof wall jacket, alkaline coil treatment, high-pressure fin and blower wash, and a drain flush — removing monsoon mold completely.',
+        question: 'Does my AC really need deep cleaning during monsoon, or is it just an upsell?',
+        answer: `Genuinely needed in Mumbai. The humidity lets mold grow inside the blower wheel very fast — within a few weeks you'll notice a musty smell the moment you switch it on. A regular filter wash won't reach those blades. The foam-jet wash does, and it clears the drain line too so you don't get water dripping on your wall.`,
       },
       {
         category: 'Brands',
-        question: 'Do you service all AC brands available in Mumbai?',
-        answer: `${company.name} is an independent multi-brand HVAC service provider covering 19+ AC brands across Mumbai, Thane, and Navi Mumbai — including Daikin, Voltas, LG, Samsung, Blue Star, Hitachi, and Carrier. We are not affiliated with any manufacturer.`,
+        question: 'Do you work on all brands, or only certain ones?',
+        answer: `All brands — Daikin, Voltas, LG, Samsung, Blue Star, Hitachi, Carrier, and about 12 more. We're not tied to any company, so we service whatever you have at home or in your office.`,
       },
       {
         category: 'Coverage',
-        question: 'Which Mumbai localities do you cover for same-day AC service?',
-        answer: `We cover all of Greater Mumbai — Andheri, Bandra, Borivali, Powai, Thane West, Navi Mumbai, Malad, Goregaon, Kandivali, Dadar, Worli, Chembur, and 15+ more localities. Call ${company.primaryPhone} or book online and we confirm a technician slot within the hour.`,
+        question: 'Which areas of Mumbai do you cover, and can you come today?',
+        answer: `We cover most of Greater Mumbai — Andheri, Bandra, Borivali, Powai, Thane, Navi Mumbai, Malad, Goregaon, Dadar, Chembur, and more. Call ${company.primaryPhone} or book online and we'll confirm a slot within the hour.`,
       },
     ];
     companyFaqs.forEach((f, idx) => {

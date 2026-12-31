@@ -51,9 +51,9 @@ export default async function ServicesDirectoryPage() {
                     {String(idx + 1).padStart(2, '0')}. {svc.category === 'commercial' ? 'Commercial' : 'Residential'} · {svc.estimatedDuration}
                   </p>
                   <h2 className="text-lg font-semibold text-[var(--text-primary)]">{svc.name}</h2>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{svc.fullDescription}</p>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{svc.shortDescription}</p>
                   <ul className="space-y-1.5 pt-2">
-                    {svc.checklist.slice(0, 3).map((item) => (
+                    {svc.checklist.slice(0, 2).map((item) => (
                       <li key={item} className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>

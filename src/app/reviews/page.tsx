@@ -42,7 +42,7 @@ export default async function ReviewsPage() {
                     <Star key={i} className="w-4 h-4 fill-amber-500" aria-hidden="true" />
                   ))}
                 </div>
-                <p className="text-sm text-[var(--text-primary)] leading-relaxed">&ldquo;{rev.quote}&rdquo;</p>
+                <p className="text-sm text-[var(--text-primary)] leading-relaxed line-clamp-3">&ldquo;{rev.quote}&rdquo;</p>
               </div>
               <div className="pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
                 <p className="font-semibold text-[var(--text-primary)]">{rev.customerName}</p>
