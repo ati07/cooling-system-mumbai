@@ -45,6 +45,9 @@ export const metadata: Metadata = {
     icon: '/ziaircooling-icon.png',
     apple: '/ziaircooling-icon.png',
   },
+  verification: {
+    google: 'google6d28a3e771dbb6c2',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
